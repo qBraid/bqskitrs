@@ -58,7 +58,11 @@ fn main() {
             println!("cargo:rustc-link-lib=static={}", lib_name);
             let sysinclude3 = std::path::PathBuf::from("/usr/include/eigen3");
             let sysinclude = std::path::PathBuf::from("/usr/include/eigen3");
-            let localinclude3 = std::path::PathBuf::from("/usr/local/include/eigen3");
+            println!("cargo:rerun-if-env-changed=EIGEN_INCLUDE_DIR");
+            let localinclude3 = std::path::PathBuf::from(
+                std::env::var("EIGEN_INCLUDE_DIR")
+                    .unwrap_or_else(|_| "/usr/local/include/eigen3".to_string()),
+            );
             let localinclude = std::path::PathBuf::from("/usr/local/include/eigen");
             let targetminiglog = std::path::PathBuf::from(format!(
                 "{}/include/ceres/internal/miniglog",
@@ -85,7 +89,11 @@ fn main() {
         println!("cargo:rustc-link-lib=ceres");
         let sysinclude3 = std::path::PathBuf::from("/usr/include/eigen3");
         let sysinclude = std::path::PathBuf::from("/usr/include/eigen3");
-        let localinclude3 = std::path::PathBuf::from("/usr/local/include/eigen3");
+        println!("cargo:rerun-if-env-changed=EIGEN_INCLUDE_DIR");
+        let localinclude3 = std::path::PathBuf::from(
+            std::env::var("EIGEN_INCLUDE_DIR")
+                .unwrap_or_else(|_| "/usr/local/include/eigen3".to_string()),
+        );
         let localinclude = std::path::PathBuf::from("/usr/local/include/eigen");
         let mut b = cxx_build::bridge("src/solve_silent.rs");
         b.flag_if_supported("-std=c++17")

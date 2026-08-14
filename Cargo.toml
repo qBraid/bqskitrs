@@ -14,8 +14,8 @@ build = "build.rs"
 
 openblas = [
     "openblas-src",
-    "openblas-src/static",
-    "ndarray-linalg/openblas-static",
+    "openblas-src/system",
+    "ndarray-linalg/openblas-system",
 ]
 accelerate = [
     "accelerate-src",
@@ -73,3 +73,6 @@ x86_64-pc-windows-msvc = { triplet="x64-windows-static-md", install=[
     "gflags",
     "clapack",
 ] }
+
+[patch.crates-io]
+lax = { path = "lax-aarch64-patched" }
